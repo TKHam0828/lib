@@ -11,7 +11,7 @@ window.HOME = {
     column: "https://cafe.naver.com/dinohighclass/436303",
     book: "https://dihabooks.com/book/ebook-cayanne?utm_source=homepage&utm_medium=lib&utm_campaign=launch_2611",
     youtube: "https://www.youtube.com/channel/UChYMBuEVQz7DjTjsrcfB3Rw",  // 유돈노(전자책 홍보 채널), 12/10
-    brunch: ""    // 확인 필요
+    brunch: "https://brunch.co.kr/@3b6c03cb7526444"    // 카이안 브런치(브런치_TK), 12/10 사장님 요청
   },
   items: [
     { id: "freebook", key: "무료책", title: "무료 전자책 ver2 (131쪽)", kind: "무료 전자책",
