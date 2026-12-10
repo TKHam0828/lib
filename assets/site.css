@@ -46,6 +46,8 @@ ul.pts{padding-left:20px;margin:12px 0}
 .links a{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:inherit}
 .links a:hover{border-color:var(--forest)}
 .links img{width:40px;height:40px}
+.links .lg{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line)}
+.links .lg img{width:30px;height:30px}
 .links b{display:block}.links span{color:var(--gr);font-size:15px}
 .empty{color:var(--gr);padding:20px 0}
 footer{background:var(--deep);color:#cfe3d6;padding:28px 0;font-size:15px}
