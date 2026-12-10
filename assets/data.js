@@ -9,7 +9,7 @@ window.HOME = {
     threads: "https://www.threads.com/@ebook_hampro",
     column: "https://cafe.naver.com/dinohighclass/436303",
     book: "https://dihabooks.com/book/ebook-cayanne?utm_source=homepage&utm_medium=lib&utm_campaign=launch_2611",
-    youtube: "",  // 확인 필요: 채널 주소가 없으면 칸이 숨는다
+    youtube: "https://www.youtube.com/channel/UChYMBuEVQz7DjTjsrcfB3Rw",  // 유돈노(전자책 홍보 채널), 12/10
     brunch: ""    // 확인 필요
   },
   items: [
