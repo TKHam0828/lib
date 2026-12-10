@@ -36,5 +36,34 @@ window.renderLinks=function(el){
   // 12/10 사장님: 아이콘 구분이 안 됨 → 각 서비스 실제 로고(Simple Icons, CC0)와 브랜드 바탕색
   var d=[["youtube","logo-youtube.svg","#FFFFFF","유튜브","AI 운영 자동화 영상"],["openchat","logo-kakaotalk.svg","#FEE500","오픈채팅 단톡방","공지에서 무료 전자책 신청"],["instagram","logo-instagram.svg","#FFFFFF","인스타그램","캡션의 검색어로 자료 찾기"],["threads","logo-threads.svg","#FFFFFF","스레드","짧은 글과 자료 안내"],["column","logo-naver.svg","#FFFFFF","네이버 카페 칼럼","칼럼 모아보기"],["brunch","ic-doc.webp","#FFFFFF","브런치","연재 글"]];
   el.innerHTML=d.filter(function(x){return L[x[0]]}).map(function(x){return'<a href="'+L[x[0]]+'" rel="noopener"><span class="lg" style="background:'+x[2]+'"><img src="'+B+'assets/'+x[1]+'" alt="'+x[3]+' 로고"></span><div><b>'+x[3]+'</b><span>'+x[4]+'</span></div></a>'}).join("")};
+
+window.renderBook2=function(el){
+  var b=H.book2;if(!b)return;
+  el.innerHTML='<div class="b2"><img src="'+B+b.img+'" alt="'+b.title+' 책 표지"><div><span class="soon">'+b.date+'</span><h3>『'+b.title+'』</h3><p class="sub">'+b.sub+'</p><p class="slogan">「'+b.slogan+'」</p><ul class="pts"><li><b>'+b.early+'</b></li><li>'+b.later+'</li></ul><div class="row"><a class="btn" href="'+L.openchat+'" rel="noopener">'+b.cta+'</a></div></div></div>'};
+function yt(v){return"https://www.youtube.com/watch?v="+v}
+function vcard(x,s){return'<a class="vc'+(s?' sh':'')+'" href="'+yt(x.v)+'" rel="noopener" target="_blank"><img loading="lazy" src="https://i.ytimg.com/vi/'+x.v+'/mqdefault.jpg" alt=""><span>'+x.t+'</span></a>'}
+window.renderVideos=function(el){
+  el.innerHTML=H.videos.map(function(g){
+    var body='<div class="vgrid">'+g.longs.map(function(x){return vcard(x)}).join("")+'</div>'+(g.shorts.length?'<h4>쇼츠 '+g.shorts.length+'편</h4><div class="vgrid s">'+g.shorts.map(function(x){return vcard(x,1)}).join("")+'</div>':'');
+    var n=g.longs.length+g.shorts.length;
+    return g.fold?'<details class="vg"><summary><h3>'+g.title+' <small>'+n+'편</small></h3></summary><p class="lead">'+g.desc+'</p>'+body+'</details>':'<div class="vg"><h3>'+g.title+' <small>롱폼 '+g.longs.length+' · 쇼츠 '+g.shorts.length+'</small></h3><p class="lead">'+g.desc+'</p>'+body+'</div>'}).join("")+'<p class="note">공개된 영상만 모았어요. 새 영상이 공개되면 이어서 추가합니다.</p><div class="row"><a class="btn ghost" href="'+L.youtube+'" rel="noopener">유돈노 채널 전체 보기</a></div>'};
+window.renderColumns=function(el){
+  el.innerHTML=H.columns.map(function(g){return'<div class="vg"><h3>'+g.title+' <small>'+g.posts.length+'편</small></h3><p class="lead">'+g.desc+'</p><ul class="cl">'+g.posts.map(function(p){return'<li><a href="'+p.u+'" rel="noopener" target="_blank">'+p.t+'</a></li>'}).join("")+'</ul></div>'}).join("")+'<p class="note">칼럼은 네이버 카페(디하클)에서 읽어요. 카페 로그인이 필요할 수 있어요.</p><div class="row"><a class="btn ghost" href="'+H.columnIndex+'" rel="noopener">카페 칼럼 모아보기 글 열기</a></div>'};
+
+window.renderNews=function(el,q){
+  q=(q||"").trim().toLowerCase();var N=(H.news||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});
+  var now=new Date(),n7=7*864e5;
+  var list=N.filter(function(x){return!q||(x.key+x.title+x.sum+x.action+x.cat+(x.next||"")).toLowerCase().indexOf(q)>-1});
+  if(!N.length){el.innerHTML='<div class="soon-box"><h3>곧 시작합니다</h3><p>매주 화·금 업데이트</p><p class="lead">새 AI 소식을 공식 원문으로 확인한 뒤, 오늘 해볼 일 한 장으로 정리해 올려 드려요.</p></div>';return}
+  if(!list.length){el.innerHTML='<p class="empty">찾은 소식이 없습니다. 다른 검색어를 넣어 보세요.</p>';return}
+  el.innerHTML='<p class="lead">매주 화·금 업데이트합니다. 공식 문서를 직접 확인한 소식만 올려요.</p>'+list.map(function(x){
+    var d=new Date(x.date+"T00:00:00"),isNew=now-d<=n7&&now>=d;
+    var src=x.src.map(function(s){return'<a href="'+s.u+'" rel="noopener" target="_blank">'+s.n+'</a>'}).join(" · ");
+    return'<article class="nw"><div class="nh"><span class="dt">'+x.date.replace(/-/g,".")+'</span><span class="tag">'+x.cat+'</span>'+(isNew?'<span class="new">NEW</span>':'')+'<span class="st">'+x.status+'</span></div><h3>'+x.title+'</h3><p>'+x.sum+'</p><div class="act"><b>그래서 뭘 하면 되나</b>'+x.action+'</div>'+(x.next?'<p class="nx">다음으로 · '+x.next+'</p>':'')+'<p class="sr"><span class="kw">검색어 「'+x.key+'」</span> · 출처 '+src+'</p></article>'}).join("")};
+window.initTabs=function(){
+  var ts=[].slice.call(document.querySelectorAll("[data-tab]")),ps=[].slice.call(document.querySelectorAll("[data-pane]"));
+  function go(n,push){ts.forEach(function(t){var on=t.dataset.tab===n;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)});ps.forEach(function(p){p.hidden=p.dataset.pane!==n});if(push)history.replaceState(null,"","#"+n)}
+  window.goTab=function(n){go(n,1)};ts.forEach(function(t){t.onclick=function(){go(t.dataset.tab,1)}});
+  var h=location.hash.slice(1);go(ts.some(function(t){return t.dataset.tab===h})?h:"items")};
 document.querySelectorAll("[data-form]").forEach(function(a){a.href=H.formUrl;a.rel="noopener"});
 })();
