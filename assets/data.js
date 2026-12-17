@@ -15,22 +15,22 @@ window.HOME = {
   },
   items: [
     { id: "freebook", key: "무료책", title: "무료 전자책 ver2 (131쪽)", kind: "무료 전자책",
-      icon: "book",
+      img: "assets/cover-free.webp",  // 12/17 사장님: 책 이미지로
       sum: "구글 특허로 보는 유튜브 알고리즘과 초보를 망치는 카더라 8가지, 프롬프트 한 장으로 롱폼·쇼츠 1편 만들기까지 담은 책입니다.",
       points: ["프롤로그와 서장: 구글 특허 기반 유튜브 알고리즘 이론", "1장 초보를 망치는 유튜브 카더라 8가지, 2장 구글 특허로 뜯어본 알고리즘", "실습편: 프롬프트 한 장으로 롱폼 1편, 쇼츠 1편 만들기", "꿀정보 5가지와 정식판 미리 보기 7쪽"],
       how: "free" },
     { id: "prompt", key: "프롬프트", title: "실전 프롬프트 10 갱신판 (14쪽)", kind: "무료 전자책 선물",
-      icon: "terminal",
+      icon: "terminal", logo: { src: "assets/ic-ai.webp", full: true },  // 12/17 사장님: AI 이미지 아이콘
       sum: "카이안이 에이전트에게 매일 붙여 넣는 지시문 10개를 모았습니다. 무료 전자책을 신청하면 함께 받습니다.",
       points: ["지시문 10개, 14쪽 PDF", "마지막 쪽에서 책 상세페이지로 연결"],
       how: "free" },
     { id: "column", key: "칼럼", title: "카페 칼럼 모아보기", kind: "칼럼",
-      icon: "news",
+      icon: "news", logo: { src: "assets/logo-naver.svg", bg: "#FFFFFF" },  // 12/17 사장님: 네이버 카페 로고
       sum: "네이버 카페에 올린 칼럼을 한곳에 모은 글입니다. 폰 알림, 토큰 70%, 구글 천기누설 시즌3 같은 주제가 있습니다.",
       points: ["칼럼은 카페 글에서 바로 읽습니다", "글 끝에서 무료 전자책 신청으로 이어집니다"],
       how: "link", url: "column" },
     { id: "chat", key: "단톡방", title: "카이안의 AI 운영 자동화 단톡방", kind: "커뮤니티",
-      icon: "chat",
+      icon: "chat", logo: { src: "assets/logo-kakaotalk.svg", bg: "#FEE500" },  // 12/17 사장님: 카카오톡 아이콘
       sum: "카카오톡 오픈채팅방입니다. 공지는 이 자료실 링크 하나로 모아서 안내합니다. 무료 전자책 신청과 책 안내도 이 자료실에서 이어집니다.",
       points: ["공지의 링크는 이 자료실 하나입니다", "무료 전자책 신청과 책 상세페이지 안내는 자료실에서 확인", "새 책 출시 알림도 단톡방 공지로 전해 드려요"],
       how: "link", url: "openchat" },

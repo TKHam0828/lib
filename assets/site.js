@@ -12,11 +12,16 @@ file:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><pat
 /* 예전 img 지정(ic-*.webp)만 있는 항목도 같은 아이콘으로 */
 var OLD={"ic-doc":"book","ic-cmd":"terminal","ic-report":"news","ic-chat":"chat","ic-mail":"file"};
 function tile(it,big){
+  // 12/17 사장님: 서비스 로고·이미지 아이콘(logo:{src,bg,full}) — full이면 타일을 이미지로 가득 채움
+  if(it.logo)return'<div class="tile logo'+(it.logo.full?' full':'')+(big?' big':'')+'" style="background:'+(it.logo.bg||"#fff")+'"><img src="'+B+it.logo.src+'" alt=""></div>';
   var c=it.img&&it.img.indexOf("cover")>-1&&!it.icon;
   var n=it.icon||(it.img&&OLD[it.img.replace(/^.*\//,"").replace(/\.\w+$/,"")])||"file";
   return'<div class="tile'+(big?' big':'')+(c?' cover':'')+'">'+(c?'<img src="'+B+it.img+'" alt="">':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||IC.file)+'</svg>')+'</div>'}
 function card(it){
-  var a=document.createElement("a");a.className="card";a.href=B+"lib/item.html?k="+encodeURIComponent(it.id);
+  // 12/17 사장님: 중간 소개 페이지(item.html) 없이 바로 목적지로 — 무료 자료는 무료 전자책 신청 페이지, 나머지는 해당 링크
+  var a=document.createElement("a");a.className="card";
+  a.href=it.how==="free"?B+"free.html":(L[it.url]||B+"lib/item.html?k="+encodeURIComponent(it.id));
+  if(it.how!=="free"&&L[it.url])a.rel="noopener";
   a.innerHTML=tile(it)+'<div><span class="tag">'+it.kind+'</span> <span class="kw">검색어 「'+it.key+'」</span><h3>'+it.title+'</h3><p>'+it.sum+'</p></div>';
   return a}
 window.renderList=function(el,q){
